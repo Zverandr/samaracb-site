@@ -1,0 +1,54 @@
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="eyebrow reveal">Закрытый раздел</span>
+            <h2 class="section-title reveal">Руководство клуба</h2>
+          </div>
+          <div class="section-head-aside reveal">
+            <span class="pulse-label"><span class="live-dot" aria-hidden="true"></span> <span id="ld-count">Закрытый раздел</span></span>
+            <button class="btn btn-primary btn-sm" type="button" id="ld-create-btn" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
+              Создать тему
+            </button>
+          </div>
+        </div>
+
+        <div class="ld-app" id="ld-app" hidden>
+          <form class="ld-composer" id="ld-composer-form" hidden>
+            <div class="ld-composer-head">
+              <h3>Новая тема</h3>
+              <button class="icon-btn" type="button" id="ld-composer-close" aria-label="Закрыть редактор темы" title="Закрыть">
+                <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+              </button>
+            </div>
+            <label class="field" for="ld-title">
+              <span>Тема <em>*</em></span>
+              <input type="text" id="ld-title" name="title" maxlength="140" placeholder="Например: бюджет выездного слёта" required>
+            </label>
+            <label class="field" for="ld-text">
+              <span>Что нужно решить или обсудить <em>*</em></span>
+              <textarea id="ld-text" name="text" rows="5" maxlength="6000" placeholder="Кратко опишите вопрос, сроки и что требуется от руководителей." required></textarea>
+            </label>
+            <p class="field-error" id="ld-error" hidden></p>
+            <div class="ld-composer-actions">
+              <button class="btn btn-primary btn-sm" type="submit">
+                <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>
+                Опубликовать
+              </button>
+              <button class="btn btn-ghost btn-sm" type="button" id="ld-composer-cancel">Отмена</button>
+            </div>
+          </form>
+
+          <div class="ld-toolbar" id="ld-toolbar">
+            <div class="chips" role="tablist" aria-label="Фильтр тем руководства">
+              <button class="chip is-active" type="button" role="tab" aria-selected="true" data-ld-filter="all">Все <span class="chip-count" data-ld-count="all">0</span></button>
+              <button class="chip" type="button" role="tab" aria-selected="false" data-ld-filter="open">Открытые <span class="chip-count" data-ld-count="open">0</span></button>
+              <button class="chip" type="button" role="tab" aria-selected="false" data-ld-filter="closed">Закрытые <span class="chip-count" data-ld-count="closed">0</span></button>
+            </div>
+            <label class="search ld-search" for="ld-search">
+              <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+              <input type="search" id="ld-search" placeholder="Поиск по темам" autocomplete="off">
+            </label>
+          </div>
+
+          <div class="ld-list" id="ld-list"></div>
+        </div>

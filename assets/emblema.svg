@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img" aria-label="Эмблема Дивизиона 63 — 9FM">
+  <defs>
+    <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".28" stop-color="#d6dde5"/>
+      <stop offset=".5" stop-color="#ffffff"/>
+      <stop offset=".72" stop-color="#9aa5b1"/>
+      <stop offset="1" stop-color="#eef2f6"/>
+    </linearGradient>
+    <linearGradient id="chromeDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#343b44"/>
+      <stop offset=".45" stop-color="#0a0c10"/>
+      <stop offset=".62" stop-color="#1c2127"/>
+      <stop offset="1" stop-color="#07090b"/>
+    </linearGradient>
+    <linearGradient id="splitDark" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#101318"/>
+      <stop offset=".49" stop-color="#101318"/>
+      <stop offset=".51" stop-color="#f4f7fa"/>
+      <stop offset="1" stop-color="#c3ccd6"/>
+    </linearGradient>
+    <linearGradient id="splitSilver" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f4f7fa"/>
+      <stop offset=".49" stop-color="#c3ccd6"/>
+      <stop offset=".51" stop-color="#101318"/>
+      <stop offset="1" stop-color="#0a0c0f"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff9a4a"/>
+      <stop offset=".45" stop-color="#f4681f"/>
+      <stop offset="1" stop-color="#d94a10"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Белая подложка -->
+  <rect x="3" y="3" width="294" height="294" rx="54" fill="#ffffff" stroke="#dfe6ec" stroke-width="2"/>
+
+  <!-- Четыре оранжевые стрелы -->
+  <g stroke-linejoin="miter" stroke-linecap="butt">
+    <g id="arrow-tl">
+      <path d="M84 116 L96 136 L118 96 L134 122 L156 92" fill="none" stroke="#c8470f" stroke-width="17"/>
+      <path d="M84 116 L96 136 L118 96 L134 122 L156 92" fill="none" stroke="url(#orange)" stroke-width="14"/>
+      <path d="M64 94 L94 107 L74 125 Z" fill="url(#orange)" stroke="#c8470f" stroke-width="1.6"/>
+    </g>
+    <use href="#arrow-tl" transform="translate(300,0) scale(-1,1)"/>
+    <use href="#arrow-tl" transform="translate(0,300) scale(1,-1)"/>
+    <use href="#arrow-tl" transform="translate(300,300) scale(-1,-1)"/>
+  </g>
+
+  <!-- Восьмиконечная звезда -->
+  <g stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round">
+    <path d="M150 150 L134 114 L150 44 L166 114 Z" fill="url(#splitDark)"/>
+    <path d="M150 150 L166 114 L206 92 L186 136 Z" fill="url(#chromeDark)"/>
+    <path d="M150 150 L186 136 L232 150 L186 164 Z" fill="url(#chrome)"/>
+    <path d="M150 150 L186 164 L206 208 L166 186 Z" fill="url(#chromeDark)"/>
+    <path d="M150 150 L166 186 L150 256 L134 186 Z" fill="url(#splitSilver)"/>
+    <path d="M150 150 L134 186 L94 208 L114 164 Z" fill="url(#chrome)"/>
+    <path d="M150 150 L114 164 L68 150 L114 136 Z" fill="url(#chrome)"/>
+    <path d="M150 150 L114 136 L94 92 L134 114 Z" fill="url(#chromeDark)"/>
+  </g>
+
+  <!-- Центральный блик -->
+  <path d="M150 150 L170 132 L184 150 L170 168 Z" fill="#f7f9fb" stroke="#101318" stroke-width="1.6" opacity=".9"/>
+  <path d="M150 150 L130 132 L116 150 L130 168 Z" fill="#101318" stroke="#f7f9fb" stroke-width="1.6" opacity=".9"/>
+
+  <!-- Надпись 9FM -->
+  <g text-anchor="middle" font-family="'Arial Black','Arial',sans-serif" font-weight="900" font-style="italic" letter-spacing="-3">
+    <text x="150" y="192" font-size="62" fill="none" stroke="#ffffff" stroke-width="13" stroke-linejoin="round" paint-order="stroke">9FM</text>
+    <text x="150" y="192" font-size="62" fill="none" stroke="#12151a" stroke-width="7" stroke-linejoin="round" paint-order="stroke">9FM</text>
+    <text x="150" y="192" font-size="62" fill="#ffd21e">9FM</text>
+  </g>
+</svg>

@@ -1,0 +1,1 @@
+window.WP_NEWS = [];

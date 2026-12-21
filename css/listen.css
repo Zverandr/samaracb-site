@@ -1,0 +1,481 @@
+ 
+
+html[data-view="mumble"] #mumble {
+  display: block;
+  padding-top: calc(var(--header-h) + 40px);
+}
+
+html[data-view="mumble"] main > section:not(#mumble) {
+  display: none;
+}
+
+html[data-view="mumble"] #events {
+  display: none;
+}
+
+.mumble-view {
+  padding-bottom: 84px;
+}
+
+ 
+#mumble .pulse-label[data-state="error"] {
+  color: var(--danger);
+}
+
+#mumble .pulse-label[data-state="error"] .live-dot {
+  background: var(--danger);
+  box-shadow: 0 0 0 3px rgba(200, 48, 74, .14);
+}
+
+#mumble .pulse-label[data-state="error"] .live-dot::after {
+  border-color: rgba(200, 48, 74, .4);
+  animation: none;
+}
+
+#mumble .pulse-label[data-state="wait"] .live-dot::after {
+  animation-duration: .9s;
+}
+
+.mumble-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(270px, .82fr);
+  gap: 18px;
+  align-items: start;
+  margin-top: 22px;
+}
+
+.mumble-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.mumble-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 20px 22px 17px;
+  border-bottom: 1px solid var(--line);
+}
+
+.mumble-kicker {
+  display: block;
+  color: var(--accent);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: .15em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.mumble-title {
+  margin: 5px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.mumble-guest-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border: 1px solid rgba(var(--accent-rgb), .3);
+  border-radius: 999px;
+  background: rgba(var(--accent-rgb), .1);
+  color: var(--accent-soft);
+  font-family: "JetBrains Mono", "Consolas", monospace;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.mumble-guest-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), .16);
+}
+
+.mumble-stage {
+  position: relative;
+  height: min(620px, 68vh);
+  min-height: 420px;
+  background:
+    radial-gradient(75% 60% at 50% 0%, rgba(var(--accent-rgb), .06), transparent 65%),
+    var(--surface-2);
+}
+
+.mumble-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--surface-2);
+}
+
+.mumble-start,
+.mumble-loading,
+.mumble-error {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 30px;
+  text-align: center;
+  background:
+    radial-gradient(70% 55% at 50% 0%, rgba(var(--accent-rgb), .08), transparent 68%),
+    var(--surface-2);
+}
+
+.mumble-start[hidden],
+.mumble-loading[hidden],
+.mumble-error[hidden],
+.mumble-guest-badge[hidden] {
+  display: none !important;
+}
+
+.mumble-start-icon,
+.mumble-error-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 4px;
+  border: 1px solid rgba(var(--accent-rgb), .26);
+  border-radius: 18px;
+  background: rgba(var(--accent-rgb), .1);
+  color: var(--accent);
+}
+
+.mumble-start-icon .icon,
+.mumble-error-icon .icon {
+  width: 28px;
+  height: 28px;
+}
+
+.mumble-start h4,
+.mumble-error h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(18px, 2.4vw, 22px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.mumble-start p,
+.mumble-error p {
+  max-width: 420px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.mumble-start .btn {
+  margin-top: 8px;
+}
+
+.mumble-hint {
+  margin-top: 2px !important;
+  color: var(--faint) !important;
+  font-size: 16px !important;
+}
+
+.mumble-spinner {
+  width: 38px;
+  height: 38px;
+  border: 3px solid rgba(var(--accent-rgb), .16);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: mumbleSpin .85s linear infinite;
+}
+
+@keyframes mumbleSpin {
+  to { transform: rotate(360deg); }
+}
+
+.mumble-loading p {
+  margin: 4px 0 0;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.mumble-loading small {
+  color: var(--faint);
+  font-family: "JetBrains Mono", "Consolas", monospace;
+  font-size: 16px;
+}
+
+.mumble-error {
+  background:
+    radial-gradient(70% 55% at 50% 0%, rgba(200, 48, 74, .06), transparent 68%),
+    var(--surface-2);
+}
+
+.mumble-error-icon {
+  border-color: rgba(200, 48, 74, .22);
+  background: rgba(200, 48, 74, .08);
+  color: var(--danger);
+}
+
+.mumble-error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 6px;
+}
+
+.mumble-statusbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.mumble-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.mumble-status[data-tone="live"] {
+  color: var(--accent-soft);
+}
+
+.mumble-status[data-tone="live"]::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), .16);
+  animation: mumblePulse 1.8s ease-in-out infinite;
+}
+
+.mumble-status[data-tone="error"] {
+  color: var(--danger);
+}
+
+.mumble-status[data-tone="wait"]::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 2px solid rgba(var(--accent-rgb), .2);
+  border-top-color: var(--accent);
+  animation: mumbleSpin .8s linear infinite;
+}
+
+@keyframes mumblePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .35; }
+}
+
+.mumble-side {
+  display: grid;
+  gap: 14px;
+}
+
+.mumble-card {
+  padding: 20px 20px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.mumble-card h3 {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.mumble-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.mumble-facts {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+}
+
+.mumble-facts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 7px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.mumble-facts > div:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.mumble-facts dt {
+  color: var(--faint);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.mumble-facts dd {
+  margin: 0;
+  color: var(--text);
+  font-family: "JetBrains Mono", "Consolas", monospace;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.mumble-card .btn {
+  width: 100%;
+  margin-top: 8px;
+  justify-content: flex-start;
+}
+
+.mumble-copy-status {
+  min-height: 1.1em;
+  margin-top: 8px !important;
+  color: var(--accent) !important;
+  font-size: 16px !important;
+  line-height: 1.4 !important;
+}
+
+.mumble-note {
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.listen-hero-btn {
+  gap: 8px;
+}
+
+.listen-hero-dot {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), .16);
+  animation: mumblePulse 1.8s ease-in-out infinite;
+}
+
+@media (max-width: 980px) {
+  .mumble-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .mumble-stage {
+    height: min(580px, 64vh);
+    min-height: 400px;
+  }
+
+  .mumble-side {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mumble-note {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .mumble-panel-head {
+    padding: 18px 16px 15px;
+  }
+
+  .mumble-stage {
+    height: 520px;
+    min-height: 0;
+  }
+
+  .mumble-start,
+  .mumble-loading,
+  .mumble-error {
+    padding: 24px 18px;
+  }
+
+  .mumble-statusbar {
+    padding: 11px 16px;
+  }
+
+  .mumble-side {
+    grid-template-columns: 1fr;
+  }
+
+  .mumble-error-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .mumble-error-actions .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .mumble-stage {
+    height: 460px;
+  }
+
+  .mumble-start h4,
+  .mumble-error h4 {
+    font-size: 18px;
+  }
+
+  .mumble-start p,
+  .mumble-error p {
+    font-size: 16px;
+  }
+
+  .mumble-panel-head {
+    align-items: flex-start;
+  }
+
+  .mumble-guest-badge {
+    font-size: 16px;
+  }
+}

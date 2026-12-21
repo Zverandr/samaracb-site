@@ -1,0 +1,33 @@
+# Самарская область — карта: настройки Apache для шаред-хостинга.
+# Nginx .htaccess не читает — см. пример конфигурации в README.md.
+
+# /api/markers → api/markers.php (работает и при размещении в подкаталоге)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^api/markers/?$ api/markers.php [L,QSA]
+</IfModule>
+
+# Служебные и временные файлы не должны быть доступны из браузера
+<FilesMatch "(^\.|\.(tmp|lock|bak)$)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+
+  # Карта и метки читаются при каждой загрузке — кешировать нельзя
+  Header set Cache-Control "no-store, max-age=0"
+</IfModule>
+
+# Сжатие заметно уменьшает однофайловую сборку (~360 КБ → ~115 КБ)
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css
+  AddOutputFilterByType DEFLATE application/javascript application/json
+  AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>

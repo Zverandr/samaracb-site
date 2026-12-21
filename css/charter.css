@@ -1,0 +1,294 @@
+ 
+
+ 
+
+.join-charter {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 20px;
+  padding: 14px 15px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+html[data-theme="light"] .join-charter {
+  border-color: rgba(12, 48, 68, .12);
+  background: rgba(238, 246, 250, .85);
+}
+.join-charter-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: rgba(var(--accent-rgb), .14);
+  color: var(--accent);
+}
+.join-charter-icon .icon { width: 19px; height: 19px; }
+.join-charter-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.join-charter-copy strong {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  color: var(--text);
+}
+.join-charter-copy span {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.join-charter .btn {
+  flex: none;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+ 
+.join-apply-gate {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.join-apply-gate[hidden] { display: none; }
+.join-apply-gate .icon {
+  flex: none;
+  margin-top: 1px;
+  color: var(--accent);
+}
+.join-charter-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.join-charter-link:hover { color: var(--text); }
+.join-apply-actions .btn-primary:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+ 
+
+.charter-shell { width: min(900px, 100%); }
+
+.charter-head {
+  position: relative;
+  padding: 34px 38px 26px;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(80% 130% at 0% 0%, rgba(var(--accent-rgb), .16), transparent 62%),
+    radial-gradient(60% 110% at 100% 0%, rgba(var(--blue-rgb), .1), transparent 58%),
+    var(--surface-2);
+}
+.charter-title {
+  margin: 12px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3.2vw, 32px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -.02em;
+  color: var(--text);
+}
+.charter-lead {
+  max-width: 62ch;
+  margin: 12px 0 0;
+  color: var(--text-soft);
+  font-size: 16px;
+  line-height: 1.7;
+}
+.charter-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin: 22px 0 0;
+}
+.charter-meta > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.charter-meta dt {
+  color: var(--faint);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.charter-meta dd {
+  margin: 0;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.charter-body {
+  display: grid;
+  gap: 30px;
+  padding: 30px 38px 34px;
+}
+.charter-section { display: grid; gap: 12px; }
+.charter-section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -.01em;
+  color: var(--text);
+}
+.charter-section-num {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: rgba(var(--accent-rgb), .14);
+  color: var(--accent);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.charter-clause {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 0 8px;
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 16px;
+  line-height: 1.72;
+}
+.charter-clause-num {
+  padding-top: 1px;
+  color: var(--accent);
+  font-size: 16px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.charter-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.charter-list--inset { margin-left: 50px; }
+.charter-list li {
+  position: relative;
+  padding-left: 17px;
+  color: var(--text-soft);
+  font-size: 16px;
+  line-height: 1.65;
+}
+.charter-list li::before {
+  content: "";
+  position: absolute;
+  top: .62em;
+  left: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), .12);
+}
+
+.charter-body a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(var(--accent-rgb), .45);
+  overflow-wrap: anywhere;
+  transition: border-color .2s, color .2s;
+}
+.charter-body a:hover {
+  border-bottom-color: currentColor;
+}
+
+.charter-ethics {
+  display: grid;
+  gap: 10px;
+  margin-top: 2px;
+  padding: 18px 20px;
+  border: 1px solid rgba(var(--accent-rgb), .2);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: rgba(var(--accent-rgb), .06);
+}
+.charter-ethics p {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.charter-note {
+  margin: 2px 0 0;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  color: var(--faint);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.charter-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 38px 26px;
+  border-top: 1px solid var(--line);
+  background: var(--surface-2);
+}
+.charter-foot-note {
+  margin-right: auto;
+  color: var(--faint);
+  font-size: 16px;
+}
+
+ 
+
+@media (max-width: 720px) {
+  .join-charter { flex-wrap: wrap; }
+  .join-charter .btn {
+    width: 100%;
+    margin-left: 0;
+  }
+  .charter-head { padding: 28px 20px 22px; }
+  .charter-body { padding: 24px 20px 26px; gap: 26px; }
+  .charter-foot { padding: 18px 20px 22px; }
+  .charter-foot .btn { flex: 1 1 auto; justify-content: center; }
+  .charter-foot-note { flex: 1 0 100%; margin: 0; }
+  .charter-clause {
+    grid-template-columns: 36px minmax(0, 1fr);
+    font-size: 16px;
+  }
+  .charter-list--inset { margin-left: 0; }
+  .charter-list li { font-size: 16px; }
+  .charter-ethics { padding: 15px 16px; }
+}

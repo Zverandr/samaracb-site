@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Если вы ссылаетесь на этот проект, используйте приведённые ниже данные."
+title: "Сайт клуба «Дивизион» (samaracb.ru)"
+abstract: "Исходный код сайта samaracb.ru: статическая главная страница, стили, клиентские скрипты, PHP API, встроенный веб-клиент Mumble и радиокарта Самарской области. Персональные данные и пользовательский контент в репозиторий не включены."
+type: software
+authors:
+  - name: "Zverandr"
+    alias: "Zverandr"
+    website: "https://github.com/Zverandr"
+version: "1.0.0"
+date-released: "2026-12-21"
+repository-code: "https://github.com/Zverandr/samaracb-site"
+keywords:
+  - "samaracb"
+  - "divizion"
+  - "radio"
+  - "website"
+  - "php"

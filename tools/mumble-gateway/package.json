@@ -1,0 +1,13 @@
+{
+  "name": "divizion-mumble-gateway",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WebSocket → TLS gateway for the Divizion Mumble web player",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

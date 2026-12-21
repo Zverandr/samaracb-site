@@ -1,0 +1,28 @@
+# Секреты и боевые конфиги
+api/config.php
+.env
+*.pem
+*.key
+
+# Пользовательский контент и загрузки
+/content/
+/users/
+/data/
+/uploads/*
+!/uploads/.htaccess
+
+# Служебные файлы API радиокарты (пустой markers.json в репозитории хранится)
+/radiomap/data/.markers-rate.json
+/radiomap/data/*.lock
+/radiomap/data/*.tmp
+
+# Резервные копии, временные файлы, дампы и архивы
+*.bak
+*.bak-*
+*.tmp
+*.log
+*.zip
+*.7z
+*.rar
+*.sql
+!/api/schema.sql

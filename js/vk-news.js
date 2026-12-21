@@ -1,0 +1,1 @@
+window.VK_NEWS = [];

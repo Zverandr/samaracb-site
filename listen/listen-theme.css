@@ -1,0 +1,254 @@
+/* Оформление встроенного клиента Mumble: только дерево каналов, в светлой теме сайта. */
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  margin: 0 !important;
+  height: 100% !important;
+  overflow: hidden !important;
+  background: #f6f9fb !important;
+  color: #0a1e29 !important;
+  font-family: "Manrope", "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+#container {
+  height: 100% !important;
+  background: transparent !important;
+}
+
+/* В плеере не нужны панель инструментов, чат и служебные диалоги. */
+.toolbar,
+.chat,
+.join-dialog,
+.connect-dialog,
+.connection-info-dialog,
+.context-menu,
+.avatar-view,
+.loading-container {
+  display: none !important;
+}
+
+.channel-root-container {
+  float: none !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+
+.channel-root {
+  padding: 12px 12px 20px !important;
+}
+
+.channel-root-container::-webkit-scrollbar {
+  width: 9px;
+}
+
+.channel-root-container::-webkit-scrollbar-thumb {
+  border: 2px solid #f6f9fb;
+  border-radius: 999px;
+  background: rgba(12, 48, 68, .22);
+}
+
+.channel-root-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.channel-wrapper,
+.user-wrapper {
+  position: relative;
+}
+
+.branch {
+  float: left;
+  padding: 7px 0 0 !important;
+  background: transparent !important;
+}
+
+.branch img {
+  height: 14px !important;
+  width: 14px !important;
+  opacity: .6;
+  transition: opacity .15s;
+}
+
+.branch img:hover {
+  opacity: 1;
+}
+
+.channel-tree,
+.user-wrapper {
+  margin-left: 10px !important;
+}
+
+.channel-tree,
+.user-tree {
+  float: left;
+}
+
+.channel-tree::before,
+.user-tree::before {
+  width: 10px !important;
+  height: 15px !important;
+  border-left: 1px solid rgba(12, 48, 68, .14) !important;
+  border-bottom: 1px solid rgba(12, 48, 68, .14) !important;
+}
+
+.channel-wrapper:nth-last-child(n + 2) > .channel-tree::after,
+.user-wrapper:nth-last-child(n + 2) .user-tree::after {
+  width: 0 !important;
+  height: 15px !important;
+  border-left: 1px solid rgba(12, 48, 68, .14) !important;
+}
+
+.channel-sub {
+  margin-left: 10px !important;
+  padding-left: 10px !important;
+  border-left: 1px solid transparent !important;
+}
+
+.channel-wrapper:nth-last-child(n + 2) > .branch:not(:empty) + .channel-sub {
+  border-left-color: rgba(12, 48, 68, .12) !important;
+}
+
+.channel,
+.user {
+  min-height: 30px !important;
+  height: auto !important;
+  line-height: 1.35 !important;
+  margin: 1px 0 !important;
+  padding: 6px 8px !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  transition: background-color .15s, border-color .15s;
+}
+
+.channel:hover,
+.user:hover {
+  background: rgba(10, 130, 105, .07) !important;
+}
+
+.selected {
+  border-color: rgba(10, 130, 105, .32) !important;
+  background: rgba(10, 130, 105, .1) !important;
+}
+
+.channel.selected,
+.user.selected {
+  border-color: rgba(10, 130, 105, .32) !important;
+  background: rgba(10, 130, 105, .1) !important;
+}
+
+.currentChannel {
+  background: rgba(10, 130, 105, .12) !important;
+}
+
+.currentChannel .channel-name {
+  color: #06614f !important;
+}
+
+.channel-name,
+.user-name {
+  display: inline !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  letter-spacing: .01em;
+  color: #1d3a49 !important;
+}
+
+.user-name {
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  color: #4e6878 !important;
+}
+
+.thisClient .user-name,
+.thisClient .channel-name {
+  color: #0a8269 !important;
+  font-weight: 700 !important;
+}
+
+.channel img,
+.user img {
+  width: auto !important;
+  height: 15px !important;
+  vertical-align: -2px;
+}
+
+.channel-status,
+.user-status {
+  float: right;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 1px;
+}
+
+.channel-status img,
+.user-status img {
+  width: 14px !important;
+  height: 14px !important;
+  margin-top: 0 !important;
+  opacity: .72;
+}
+
+.channel-description {
+  opacity: .55;
+}
+
+.tooltip {
+  z-index: 100;
+  max-width: 260px;
+  margin-top: 22px;
+  margin-left: 24px;
+  padding: 9px 11px;
+  border: 1px solid rgba(12, 48, 68, .16);
+  border-radius: 9px;
+  background: #fff;
+  color: #1d3a49;
+  font-size: 16px;
+  line-height: 1.5;
+  box-shadow: 0 12px 30px rgba(15, 42, 60, .14);
+}
+
+.user-avatar-talk-on {
+  filter: drop-shadow(0 0 2px #0a8269) drop-shadow(0 0 2px #0a8269);
+}
+
+/* Кнопка нужна только если браузер заблокировал звук до жеста. */
+.listen-unlock {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #0a8269;
+  color: #fff;
+  font: 700 13px/1 "Manrope", "Segoe UI", sans-serif;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(10, 130, 105, .32);
+}
+
+.listen-unlock:hover {
+  background: #08735d;
+}
+
+.listen-unlock:focus-visible {
+  outline: 2px solid #0a1e29;
+  outline-offset: 2px;
+}

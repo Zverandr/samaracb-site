@@ -1,0 +1,60 @@
+ 
+
+.site-edit-host {
+  position: relative;
+}
+
+.site-edit-btn.site-edit-btn {
+  position: absolute;
+  top: -10px;
+  right: 0;
+  z-index: 8;
+  width: 30px;
+  height: 30px;
+  min-height: 30px;
+  opacity: .58;
+  box-shadow: 0 8px 20px rgba(6, 12, 24, .22);
+}
+
+.site-edit-host:hover > .site-edit-btn,
+.site-edit-btn.site-edit-btn:focus-visible {
+  opacity: 1;
+}
+
+.stats .container.site-edit-host > .site-edit-btn {
+  top: 0;
+}
+
+.footer-bottom.site-edit-host > .site-edit-btn {
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+}
+
+.site-edit-shell .editor-form {
+  max-height: min(78vh, 760px);
+  overflow-y: auto;
+}
+
+.site-edit-shell #site-edit-fields {
+  display: grid;
+  gap: 14px;
+}
+
+.site-edit-shell #site-edit-fields .field textarea {
+  min-height: 74px;
+  resize: vertical;
+}
+
+@media (max-width: 820px) {
+  .site-edit-btn.site-edit-btn {
+    width: 28px;
+    height: 28px;
+    min-height: 28px;
+    top: -6px;
+  }
+
+  .site-edit-shell .editor-form {
+    max-height: calc(100vh - 120px);
+  }
+}

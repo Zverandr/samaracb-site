@@ -1,0 +1,15 @@
+# Старые адреса WordPress ведут на главную с заставкой.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(?:pozyvnye|active|novosti|kontakty|galereya|meropriyatiya|online|informatsiya-srr)(?:/.*)?$ https://samaracb.ru/? [R=301,L,NC]
+</IfModule>
+
+# Disable caching for HTML pages and API responses.
+# CSS, JS and images are cached separately via their ?v= versions.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html?|php)$">
+    Header always set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+    Header always set Pragma "no-cache"
+    Header always set Expires "0"
+  </FilesMatch>
+</IfModule>

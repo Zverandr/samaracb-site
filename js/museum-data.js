@@ -1,0 +1,1 @@
+window.DIVIZION_MUSEUM = {"items":[],"videos":[],"total":0,"photos":0};
